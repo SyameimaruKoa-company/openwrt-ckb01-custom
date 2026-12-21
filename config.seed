@@ -37,3 +37,12 @@ CONFIG_LUCI_LANG_ja=y
 CONFIG_PACKAGE_btop=y
 CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_iperf3=y
+
+CONFIG_PACKAGE_kmod-batman-adv=y
+CONFIG_PACKAGE_batctl-default=y
+CONFIG_PACKAGE_wpad-mbedtls=y
+CONFIG_PACKAGE_wpad-basic-mbedtls=n
+
+
+
+
