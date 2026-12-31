@@ -39,6 +39,10 @@ fi
 cp patches/0995-mhi.patch openwrt/target/linux/qualcommax/patches-6.18/
 cp patches/0996-mhi-pci_generic-ckb01-no-runtime-pm.patch openwrt/target/linux/qualcommax/patches-6.18/
 git -C openwrt apply "$PWD/patches/0997-ckb01-dts-msi-gicv2m.patch"
+# ath11k: refuse duplicate peer on same pdev (IPQ8074 firmware asserts
+# in wal_peer_control when a station moves between BSSes of one radio)
+cp patches/0998-ath11k-no-duplicate-peer-same-pdev.patch \
+  openwrt/package/kernel/mac80211/patches/ath11k/999-ath11k-no-duplicate-peer-same-pdev.patch
 rm -rf openwrt/package/ckb01-heartbeat
 cp -r package/ckb01-heartbeat openwrt/package/
 # libffi is not in the pinned tree nor in the current packages feed
