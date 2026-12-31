@@ -1,0 +1,22 @@
+{
+    "luci-app-ckb01": {
+        "description": "Grant access to CKB01 profile switching",
+        "read": {
+            "file": {
+                "/opt/apps/profiles/switch.sh status": [
+                    "exec"
+                ]
+            }
+        },
+        "write": {
+            "file": {
+                "/opt/apps/profiles/switch.sh *": [
+                    "exec"
+                ],
+                "/usr/sbin/ckb01-save": [
+                    "exec"
+                ]
+            }
+        }
+    }
+}

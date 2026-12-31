@@ -45,6 +45,8 @@ cp patches/0998-ath11k-no-duplicate-peer-same-pdev.patch \
   openwrt/package/kernel/mac80211/patches/ath11k/999-ath11k-no-duplicate-peer-same-pdev.patch
 rm -rf openwrt/package/ckb01-heartbeat
 cp -r package/ckb01-heartbeat openwrt/package/
+rm -rf openwrt/package/gotty
+cp -r package/gotty openwrt/package/
 # libffi is not in the pinned tree nor in the current packages feed
 # (it moved from the feed into upstream base in between), but the
 # current feed's glib2 needs it. Vendored from the 24.10 feed (3.4.7).
@@ -61,7 +63,7 @@ cp -r files openwrt/files
 cp config.seed openwrt/.config
 make -C openwrt defconfig
 # Fail loudly if a key package was silently dropped (e.g. missing feed)
-for pkg in luci openvpn-mbedtls kmod-tun kmod-wireguard wireguard-tools kmod-zram zram-swap kmod-usb-serial-cp210x; do
+for pkg in luci openvpn-mbedtls kmod-tun kmod-wireguard wireguard-tools kmod-zram zram-swap kmod-usb-serial-cp210x kmod-usb-net-rndis kmod-usb-net-cdc-ether kmod-usb-net-cdc-ncm kmod-usb-net-cdc-mbim usteer luci-app-usteer gotty kmod-usb-net-ipheth usbmuxd lm-sensors collectd collectd-mod-thermal luci-app-statistics collectd-mod-wireless wavemon luci-app-nlbwmon btop htop iperf3 kmod-batman-adv batctl-default wpad-mbedtls; do
   grep -q "^CONFIG_PACKAGE_${pkg}=y" openwrt/.config || {
     echo "ERROR: CONFIG_PACKAGE_${pkg} is not enabled after defconfig" >&2
     exit 1
